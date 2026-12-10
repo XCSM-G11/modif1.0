@@ -1,0 +1,77 @@
+# ============================================
+# XCSM BACKEND - DEPENDANCES COMPLETES
+# ============================================
+
+# CORE DJANGO & REST API
+asgiref==3.10.0
+Django==5.2.8
+djangorestframework==3.16.1
+django-cors-headers==4.9.0
+
+# DATABASES
+# MySQL (Dev local)
+mysqlclient==2.2.7
+# PostgreSQL (Production Neon/Render)
+psycopg2-binary==2.9.9
+dj-database-url==2.1.0
+# MongoDB
+pymongo==4.15.4
+# Redis
+redis==5.2.1
+
+# UTILS
+sqlparse==0.5.3
+
+# DOCUMENT PROCESSING (Cœur de XCSM)
+PyMuPDF==1.26.6
+mammoth==1.11.0
+beautifulsoup4==4.12.3
+lxml==5.3.1
+pillow==12.0.0
+dnspython==2.8.0
+
+# ASYNC TASKS & QUEUING
+celery==5.4.0
+
+# API DOCUMENTATION & TOOLS
+drf-yasg==1.21.7
+python-dotenv==1.0.1
+django-filter==24.3
+
+# ADMIN & UTILITIES
+setuptools<82
+django-import-export==4.3.14
+
+# AUTHENTICATION
+djangorestframework-simplejwt==5.4.0
+
+# EMAIL & NOTIFICATIONS
+django-templated-mail==1.1.1
+django-post-office==3.9.0
+
+# TESTING & QUALITY
+pytest==8.3.4
+pytest-django==4.9.0
+coverage==7.6.7
+
+# PRODUCTION READY
+gunicorn==21.2.0
+whitenoise==6.9.0
+uvicorn==0.27.1
+
+# INTERNATIONALIZATION
+tzdata==2025.2
+
+# DEV EXPERIENCE & PRODUCTIVITE
+django-extensions==3.2.3
+ipython==8.30.0
+
+# SECURITE API
+django-ratelimit==4.1.0
+
+# OBSERVABILITE & MONITORING
+sentry-sdk==2.19.2
+whitenoise>=6.0.0
+
+# IA (Gemini)
+google-generativeai==0.8.5
