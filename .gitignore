@@ -34,3 +34,4 @@ media/
 # IDE / éditeurs
 .vscode/
 .idea/
+.venv/
