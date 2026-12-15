@@ -14,9 +14,6 @@ __pycache__/
 # Bases de données locales
 db.sqlite3
 
-# Fichiers de migration (optionnel si tu veux les régénérer)
-*/migrations/__pycache__/
-*/migrations/*.py
 
 # Fichiers statiques générés
 staticfiles/
