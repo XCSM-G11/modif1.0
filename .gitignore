@@ -32,3 +32,11 @@ media/
 .vscode/
 .idea/
 .venv/
+
+# Environnements locaux
+venv/
+venv_new/
+xcsm_db
+
+# Modèle de configuration (sans secrets)
+!.env.example

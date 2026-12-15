@@ -15,11 +15,11 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-# Charger le fichier .env
-load_dotenv()
-
 # Build paths
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Charger le fichier .env depuis la racine du projet backend
+load_dotenv(BASE_DIR / '.env')
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-fallback-key-change-in-production')
@@ -125,7 +125,7 @@ import dj_database_url
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-_db_engine = os.getenv('DB_ENGINE', 'django.db.backends.mysql')
+_db_engine = os.getenv('DB_ENGINE', 'django.db.backends.sqlite3')
 
 if _db_engine == 'django.db.backends.sqlite3':
     # Mode SQLite pour développement local (aucun serveur requis)
@@ -139,7 +139,7 @@ else:
     # Mode MySQL/PostgreSQL (Docker ou production)
     DATABASES = {
         'default': dj_database_url.config(
-            default=f"mysql://{os.getenv('DB_USER', 'xcsm_user')}:{os.getenv('DB_PASSWORD', 'Xcsm@Password2025!')}@{os.getenv('DB_HOST', 'localhost')}:{os.getenv('DB_PORT', '3306')}/{os.getenv('DB_NAME', 'xcsm_db')}",
+            default=f"mysql://{os.getenv('DB_USER', 'xcsm_user')}:{os.getenv('DB_PASSWORD', '')}@{os.getenv('DB_HOST', 'localhost')}:{os.getenv('DB_PORT', '3306')}/{os.getenv('DB_NAME', 'xcsm_db')}",
             conn_max_age=600,
             conn_health_checks=True,
         )

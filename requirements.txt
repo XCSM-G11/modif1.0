@@ -7,17 +7,16 @@ asgiref==3.10.0
 Django==5.2.8
 djangorestframework==3.16.1
 django-cors-headers==4.9.0
+djangorestframework-simplejwt==5.4.0
 
 # DATABASES
-# MySQL (Dev local)
-mysqlclient==2.2.7
 # PostgreSQL (Production Neon/Render)
 psycopg2-binary==2.9.9
 dj-database-url==2.1.0
 # MongoDB
 pymongo==4.15.4
 # Redis
-redis==5.2.1
+redis>=6.1.0
 
 # UTILS
 sqlparse==0.5.3

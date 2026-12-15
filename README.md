@@ -519,3 +519,17 @@ Projet développé par les étudiants de l'**ENSPY**
 **Encadreur :** Pr BATCHAKUI Bernabé
 
 © XCSM 2025 — Tous droits réservés
+
+## Installation locale rapide
+
+Prérequis : Python 3.12 (`python3-venv`) et Redis (`sudo apt install redis-server`).
+L'URI MongoDB Atlas et la clé Gemini sont à demander à Enna (message privé).
+
+    ./setup.sh
+    nano .env        # MONGO_URI, MONGO_DB_NAME (à votre nom), GEMINI_API_KEY
+    source .venv/bin/activate
+    python manage.py createsuperuser
+    ./start.sh       # backend sur http://127.0.0.1:8000
+
+Migrations : ne jamais régénérer 0001_initial. Après une modification de
+models.py, faire `python manage.py makemigrations xcsm` et pousser le nouveau fichier.
