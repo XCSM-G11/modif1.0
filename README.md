@@ -55,3 +55,14 @@ L'application sera accessible sur `http://localhost:3000`.
 *   **Upload :** Interface d'import de documents (PDF/DOCX).
 *   **Cours :** Consultation et navigation dans les contenus granulaires.
 *   **Éditeur :** (À venir/En cours) Édition de contenu riche.
+
+## Installation locale rapide
+
+Prérequis : Node 20+ (`nvm use` lit le fichier `.nvmrc`). Le backend doit tourner
+sur http://localhost:8000 (voir la branche `back`).
+
+    cp .env.example .env.local
+    npm install
+    npm run dev
+
+L'application est disponible sur http://localhost:3000.
