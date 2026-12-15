@@ -187,9 +187,26 @@ class API {
           const text = await res.text()
           try {
             const json = JSON.parse(text)
-            errorMessage = json.detail || json.message || json.error || JSON.stringify(json)
+            if (typeof json.detail === "string") {
+              errorMessage = json.detail
+            } else if (typeof json.message === "string") {
+              errorMessage = json.message
+            } else if (typeof json.error === "string") {
+              errorMessage = json.error
+            } else if (json && typeof json === "object") {
+              const messages = Object.entries(json).flatMap(([field, val]) => {
+                const textVal = Array.isArray(val) ? val.join(", ") : String(val)
+                return field === "non_field_errors" ? [textVal] : [`${field}: ${textVal}`]
+              })
+              errorMessage = messages.length > 0 ? messages.join(" | ") : JSON.stringify(json)
+            }
           } catch {
-            errorMessage = text.substring(0, 300)
+            const trimmed = text.trim()
+            if (trimmed.startsWith("<!DOCTYPE") || trimmed.startsWith("<html")) {
+              errorMessage = `Erreur serveur (${res.status})`
+            } else if (trimmed) {
+              errorMessage = trimmed.substring(0, 300)
+            }
           }
         } catch {
           // Ignore

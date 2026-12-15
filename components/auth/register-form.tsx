@@ -44,7 +44,12 @@ export function RegisterForm() {
     setLoading(true)
 
     try {
-      await register(formData)
+      await register({
+        ...formData,
+        email: formData.email.trim().toLowerCase(),
+        nom: formData.nom.trim(),
+        prenom: formData.prenom.trim(),
+      })
       router.push("/dashboard")
     } catch (err: any) {
       setError(err.message)
